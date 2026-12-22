@@ -3,6 +3,8 @@ None of these touches the method, a threshold or a metric:
   1. GroundingDINO is imported from models/GroundingDINO without installing it. If its compiled operator `_C` is absent, the authors'
      own PyTorch version of deformable attention (multi_scale_deformable_attn_pytorch, same file) is used on the GPU.
   2. All weights are read from pretrained_ckpts/ (see scripts/fetch_checkpoints.sh) instead of the user's cache folders.
+  3. F.cosine_similarity on (N,1,C) x (1,M,C) patch features expands to one N x M x C block (8 GB for two reference images). The same function
+     is called on slices of N instead and the results are concatenated; tests/test_sliced_cosine.py checks that the values are equal.
 """
 import os, sys, warnings
 
@@ -35,6 +37,26 @@ def patch_clip_cache():
         k.setdefault("cache_dir", os.path.join(CKPT, "clip"))
         return orig(*a, **k)
     clip.create_model_and_transforms = create
+
+
+def sliced_cosine_similarity(x1, x2, dim=1, eps=1e-8, rows=64):
+    f = torch.nn.functional.cosine_similarity
+    if x1.dim() == 3 and x2.dim() == 3 and dim == 2 and x1.shape[1] == 1 and x2.shape[0] == 1 and x1.shape[0] > rows:
+        return torch.cat([f(p, x2, dim=dim, eps=eps) for p in x1.split(rows)], dim=0)
+    return f(x1, x2, dim=dim, eps=eps)
+
+
+class _Functional:
+    """torch.nn.functional with the sliced cosine similarity; used only as the name F inside the authors' UniVAD.py."""
+    cosine_similarity = staticmethod(sliced_cosine_similarity)
+
+    def __getattr__(self, name):
+        return getattr(torch.nn.functional, name)
+
+
+def patch_memory():
+    import UniVAD
+    UniVAD.F = _Functional()
 
 
 def seed_all(seed):

@@ -11,6 +11,7 @@ a = ap.parse_args()
 sys.argv = ["test_univad.py"] + [x for x in a.rest if x != "--"]
 shims.patch_clip_cache(); shims.seed_all(a.seed)
 import UniVAD as U
+shims.patch_memory()
 rows, gates = [], {}
 _f, _s = U.UniVAD.forward, U.UniVAD.setup
 

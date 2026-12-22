@@ -73,6 +73,7 @@ torch.cuda.empty_cache()
 
 shims.patch_clip_cache(); shims.seed_all(a.seed)
 from UniVAD import UniVAD
+shims.patch_memory()
 model = UniVAD(image_size=a.img_size).to("cuda")
 tf = T.Compose([T.Resize((a.img_size, a.img_size)), T.ToTensor()])
 load = lambda p: Image.open(p).convert("RGB")
