@@ -171,3 +171,11 @@ cython_debug/
 .pypirc
 
 *.pth
+# reproduction layer
+/masks/
+/heat_masks/
+/data/mvtec/
+/data/VisA_pytorch/
+/bert-base-uncased/
+/pretrained_ckpts/*/
+!/reproduction/results/logs/**
