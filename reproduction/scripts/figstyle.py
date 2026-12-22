@@ -19,7 +19,7 @@ def panel(ax, items, title, floor):
     """items: list of (label, paper, mine, std_or_None). One grouped-bar panel with value labels."""
     for i, (lab, p, m, sd) in enumerate(items):
         ax.bar(i - 0.2, p, 0.38, color=PAPER, label="paper" if i == 0 else None)
-        ax.bar(i + 0.2, m, 0.38, color=MINE, yerr=sd or 0, capsize=2, ecolor=INK, label="reproduced" if i == 0 else None)
+        ax.bar(i + 0.2, m, 0.38, color=MINE, yerr=sd, capsize=2, ecolor=INK, label="reproduced" if i == 0 else None)
         ax.text(i - 0.2, p + 0.4, f"{p:.1f}", ha="center", va="bottom", fontsize=6.5, color="#5b6672")
         ax.text(i + 0.2, m + (sd or 0) + 0.4, f"{m:.1f}", ha="center", va="bottom", fontsize=6.5, color=MINE)
     ax.set_xticks(range(len(items))); ax.set_xticklabels([x[0] for x in items], fontsize=7)
