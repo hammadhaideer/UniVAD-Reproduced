@@ -1,6 +1,6 @@
 """Run the authors' unmodified test_univad.py with the compatibility layer (shims.py) and a fixed seed.
 The released script sets no seed, although k-means and the core-set sampler use random numbers for classes with several components.
-Per-image scores are written to <save_path>/<dataset>/scores_<class or all>.csv in addition to the authors' log.
+Per-image scores are written to <save_path>/<dataset>/scores.csv in addition to the authors' log.
 usage (repository root): python reproduction/run_univad.py --seed 0 -- <arguments of test_univad.py>"""
 import argparse, atexit, csv, os, runpy, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

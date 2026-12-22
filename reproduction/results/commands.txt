@@ -1,0 +1,4 @@
+python reproduction/segment.py --dataset mvtec --k_shot 1
+python reproduction/run_univad.py --seed 0 -- --dataset mvtec --data_path ./data/mvtec --round 0 --image_size 448 --k_shot 1 --save_path ./reproduction/results/logs/mvtec_1shot_seed0
+python reproduction/segment.py --dataset visa --k_shot 1
+python reproduction/run_univad.py --seed 0 -- --dataset visa --data_path ./data/VisA_pytorch/1cls --round 0 --image_size 448 --k_shot 1 --save_path ./reproduction/results/logs/visa_1shot_seed0
