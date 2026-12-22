@@ -5,7 +5,15 @@
 ## Introduction
 UniVAD detects anomalies from a few normal reference images without any training. Grounding DINO and SAM-HQ segment the components of an object (contextual component clustering), patch features of CLIP ViT-L/14@336px and DINOv2 ViT-g/14 are compared with the references inside each component (component-aware patch matching), and a graph-based module compares whole components to find logical anomalies.
 
-In this reproduction the 1-normal-shot setting of the paper's Table 1 is re-run on MVTec AD and VisA. Status: **in progress** - results are added when the runs finish; no number is shown until it comes from a run.
+In this reproduction the 1-normal-shot setting of the paper's Table 1 is re-run on MVTec AD and VisA. Status: **in progress** - MVTec AD is finished, VisA is running; no number is shown until it comes from a run.
+
+## Results
+1-normal-shot setting, paper Table 1. AUROC in %, one run (seed 0, reference = first training image as in the authors' `test.sh`).
+
+| Dataset | Metric | Shots | Paper | Reproduced | Diff |
+|---|---|---|---|---|---|
+| MVTec AD | I-AUROC | 1 | 97.8 | 97.56 | -0.24 |
+| MVTec AD | P-AUROC | 1 | 96.5 | 96.2 | -0.3 |
 
 ## Running UniVAD (reproduced)
 
