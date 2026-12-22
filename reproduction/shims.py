@@ -4,7 +4,8 @@ None of these touches the method, a threshold or a metric:
      own PyTorch version of deformable attention (multi_scale_deformable_attn_pytorch, same file) is used on the GPU.
   2. All weights are read from pretrained_ckpts/ (see scripts/fetch_checkpoints.sh) instead of the user's cache folders.
   3. F.cosine_similarity on (N,1,C) x (1,M,C) patch features expands to one N x M x C block (8 GB for two reference images). The same function
-     is called on slices of N instead and the results are concatenated; tests/test_sliced_cosine.py checks that the values are equal.
+     is called on slices of N instead and the results are concatenated; tests/test_sliced_cosine.py checks that the values agree
+     to float rounding (1e-6).
 """
 import os, sys, warnings
 
@@ -15,6 +16,8 @@ os.environ.setdefault("HF_HUB_OFFLINE", "1"); os.environ.setdefault("TRANSFORMER
 sys.path[:0] = [ROOT, os.path.join(ROOT, "models", "GroundingDINO")]
 import torch
 
+if os.environ.get("GPU_MEM_GB") and torch.cuda.is_available():  # optional hard limit for shared GPUs: this process fails instead of taking more
+    torch.cuda.set_per_process_memory_fraction(min(1.0, float(os.environ["GPU_MEM_GB"]) * 2**30 / torch.cuda.get_device_properties(0).total_memory), 0)
 torch.hub.set_dir(os.path.join(CKPT, "torch_hub"))  # checkpoints/dinov2_vitg14_pretrain.pth, checkpoints/dino_deitsmall8_300ep_pretrain.pth
 
 
