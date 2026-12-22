@@ -1,0 +1,6 @@
+{
+  "source": "Gu et al., UniVAD: A Training-free Unified Model for Few-shot Visual Anomaly Detection, CVPR 2025, Table 1 (1-normal-shot setting). AUROC in %; no std is reported.",
+  "metrics": ["I-AUROC", "P-AUROC"],
+  "mvtec": {"1": [97.8, 96.5]},
+  "visa": {"1": [93.5, 98.2]}
+}
