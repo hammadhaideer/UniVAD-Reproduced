@@ -1,0 +1,10 @@
+1024x1024x128 on cpu: largest difference 0.0
+333x700x256 on cpu: largest difference 0.0
+64x50x1536 on cpu: largest difference 0.0
+65x1x1024 on cpu: largest difference 0.0
+PASSED
+1024x1024x128 on cuda: largest difference 0.0
+333x700x256 on cuda: largest difference 0.0
+64x50x1536 on cuda: largest difference 0.0
+65x1x1024 on cuda: largest difference 1.862645149230957e-09
+PASSED

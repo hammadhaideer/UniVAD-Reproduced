@@ -1,0 +1,18 @@
+final text_encoder_type: bert-base-uncased
+_IncompatibleKeys(missing_keys=[], unexpected_keys=['label_enc.weight', 'bert.embeddings.position_ids'])
+<All keys matched successfully>
+wrote 10 scores and maps to /tmp/tmpa9vovk_k/o1
+final text_encoder_type: bert-base-uncased
+_IncompatibleKeys(missing_keys=[], unexpected_keys=['label_enc.weight', 'bert.embeddings.position_ids'])
+<All keys matched successfully>
+wrote 10 scores and maps to /tmp/tmpa9vovk_k/o2
+$ python eval_protocol.py --ref_dir /tmp/tmpa9vovk_k/ref --query_dir /tmp/tmpa9vovk_k/query --out_dir /tmp/tmpa9vovk_k/o1 --category bottle --shots 2 --seed 0 --device cuda:0 --img_size 448
+PASS scores.csv has 10 rows (expected 10)
+PASS all scores finite
+PASS one map per query
+PASS map float16 and finite, shape (448, 448)
+PASS run_info.json complete
+PASS mean anomalous score 1.0112 > mean normal score 0.8241
+$ python eval_protocol.py --ref_dir /tmp/tmpa9vovk_k/ref --query_dir /tmp/tmpa9vovk_k/query --out_dir /tmp/tmpa9vovk_k/o2 --category bottle --shots 2 --seed 0 --device cuda:0 --img_size 448
+PASS determinism: identical scores for the same seed run twice
+SMOKE TEST PASSED
