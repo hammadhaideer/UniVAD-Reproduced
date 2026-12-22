@@ -1,0 +1,3 @@
+dataset,shots,metric,paper,mine,diff
+mvtec,1,I-AUROC,97.8,97.56,-0.24
+mvtec,1,P-AUROC,96.5,96.2,-0.3

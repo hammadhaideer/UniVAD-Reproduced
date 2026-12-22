@@ -1,0 +1,64 @@
+{
+ "mvtec_1shot": {
+  "bottle": {
+   "I-AUROC": 99.6,
+   "P-AUROC": 97.6
+  },
+  "cable": {
+   "I-AUROC": 96.2,
+   "P-AUROC": 94.4
+  },
+  "capsule": {
+   "I-AUROC": 97.25,
+   "P-AUROC": 98.0
+  },
+  "carpet": {
+   "I-AUROC": 100.0,
+   "P-AUROC": 99.2
+  },
+  "grid": {
+   "I-AUROC": 100.0,
+   "P-AUROC": 99.3
+  },
+  "hazelnut": {
+   "I-AUROC": 99.29,
+   "P-AUROC": 99.4
+  },
+  "leather": {
+   "I-AUROC": 100.0,
+   "P-AUROC": 99.1
+  },
+  "metal_nut": {
+   "I-AUROC": 99.32,
+   "P-AUROC": 92.1
+  },
+  "pill": {
+   "I-AUROC": 96.92,
+   "P-AUROC": 95.1
+  },
+  "screw": {
+   "I-AUROC": 85.92,
+   "P-AUROC": 98.7
+  },
+  "tile": {
+   "I-AUROC": 99.93,
+   "P-AUROC": 96.6
+  },
+  "toothbrush": {
+   "I-AUROC": 97.22,
+   "P-AUROC": 98.6
+  },
+  "transistor": {
+   "I-AUROC": 92.38,
+   "P-AUROC": 82.3
+  },
+  "wood": {
+   "I-AUROC": 99.82,
+   "P-AUROC": 97.3
+  },
+  "zipper": {
+   "I-AUROC": 99.53,
+   "P-AUROC": 95.5
+  }
+ }
+}
