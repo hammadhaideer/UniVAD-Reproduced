@@ -60,5 +60,55 @@
    "I-AUROC": 99.53,
    "P-AUROC": 95.5
   }
+ },
+ "visa_1shot": {
+  "candle": {
+   "I-AUROC": 96.76,
+   "P-AUROC": 99.4
+  },
+  "capsules": {
+   "I-AUROC": 97.97,
+   "P-AUROC": 98.0
+  },
+  "cashew": {
+   "I-AUROC": 93.92,
+   "P-AUROC": 98.7
+  },
+  "chewinggum": {
+   "I-AUROC": 99.52,
+   "P-AUROC": 99.7
+  },
+  "fryum": {
+   "I-AUROC": 97.22,
+   "P-AUROC": 96.4
+  },
+  "macaroni1": {
+   "I-AUROC": 91.38,
+   "P-AUROC": 99.7
+  },
+  "macaroni2": {
+   "I-AUROC": 80.67,
+   "P-AUROC": 99.0
+  },
+  "pcb1": {
+   "I-AUROC": 91.33,
+   "P-AUROC": 98.4
+  },
+  "pcb2": {
+   "I-AUROC": 88.2,
+   "P-AUROC": 96.7
+  },
+  "pcb3": {
+   "I-AUROC": 86.32,
+   "P-AUROC": 95.6
+  },
+  "pcb4": {
+   "I-AUROC": 88.48,
+   "P-AUROC": 96.1
+  },
+  "pipe_fryum": {
+   "I-AUROC": 98.86,
+   "P-AUROC": 98.1
+  }
  }
 }
