@@ -29,7 +29,7 @@ Known candidates:
 - **Reference image.** With one shot, the result depends on a single image. `test.sh` uses the first training image; the paper does not say how the reference was chosen.
 - **Software versions and the replaced operator** (deviations 2 and 5 below).
 
-None of these is confirmed. Two more VisA runs, one with seed 1 and one with the second training image as the reference, are running to measure the first two.
+None of these is confirmed. Two more VisA runs are planned to measure the first two: one with seed 1 and one with the second training image as the reference. Neither has a result yet: the seed 1 run was stopped before it finished because the shared GPU ran out of free memory, and the other was not started.
 
 ## Deviations from the authors' setup (all listed)
 1. **Fixed seed.** `run_univad.py` sets seed 0; the released script sets none.
